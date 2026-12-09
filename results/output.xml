@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.5.1 (Python 3.14.2 on win32)" generated="2026-12-09T14:54:25.423700" rpa="false" schemaversion="5">
+<suite id="s1" name="Exploring-Python" source="d:\Visual Studio Code Projects\exploring-python">
+<suite id="s1-s1" name="Automation Sessions" source="d:\Visual Studio Code Projects\exploring-python\automation_sessions">
+<suite id="s1-s1-s1" name="Robot Framework" source="d:\Visual Studio Code Projects\exploring-python\automation_sessions\robot_framework">
+<suite id="s1-s1-s1-s1" name="TestCases" source="d:\Visual Studio Code Projects\exploring-python\automation_sessions\robot_framework\TestCases">
+<suite id="s1-s1-s1-s1-s1" name="TC1" source="d:\Visual Studio Code Projects\exploring-python\automation_sessions\robot_framework\TestCases\TC1.robot">
+<test id="s1-s1-s1-s1-s1-t1" name="LoginTest" line="7">
+<kw name="Open Browser" owner="SeleniumLibrary">
+<msg time="2026-12-09T14:54:25.842446" level="INFO">Opening browser 'chrome' to base url 'https://ecommerce-playground.lambdatest.io/'.</msg>
+<arg>https://ecommerce-playground.lambdatest.io/</arg>
+<arg>chrome</arg>
+<doc>Opens a new browser instance to the optional ``url``.</doc>
+<status status="PASS" start="2026-12-09T14:54:25.842077" elapsed="7.016697"/>
+</kw>
+<kw name="Wait Until Element Contains" owner="SeleniumLibrary">
+<msg time="2026-12-09T14:54:43.106869" level="INFO" html="true">&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td colspan="3"&gt;&lt;a href="selenium-screenshot-2.png"&gt;&lt;img src="selenium-screenshot-2.png" width="800px"&gt;&lt;/a&gt;</msg>
+<msg time="2026-12-09T14:54:43.107396" level="FAIL">Element with locator 'xpath=//span[normalize-space()='My Account']' not found.</msg>
+<arg>xpath=//span[normalize-space()='My Account']</arg>
+<arg>My Account</arg>
+<arg>10s</arg>
+<doc>Waits until the element ``locator`` contains ``text``.</doc>
+<status status="FAIL" start="2026-12-09T14:54:32.859434" elapsed="10.256970">Element with locator 'xpath=//span[normalize-space()='My Account']' not found.</status>
+</kw>
+<kw name="Click Link" owner="SeleniumLibrary">
+<arg>My Account</arg>
+<arg>xpath=//span[normalize-space()='My Account']</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-09T14:54:43.116863" elapsed="0.000166"/>
+</kw>
+<kw name="Click Link" owner="SeleniumLibrary">
+<arg>Login</arg>
+<doc>Clicks a link identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-09T14:54:43.117314" elapsed="0.000137"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<arg>id=input-email</arg>
+<arg>zadid.ahsan1@mailinator.com</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-09T14:54:43.117747" elapsed="0.000151"/>
+</kw>
+<kw name="Input Text" owner="SeleniumLibrary">
+<arg>id=input-password</arg>
+<arg>123456</arg>
+<doc>Types the given ``text`` into the text field identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-09T14:54:43.118276" elapsed="0.000146"/>
+</kw>
+<kw name="Click Button" owner="SeleniumLibrary">
+<arg>xpath=//button[normalize-space()='Login']</arg>
+<doc>Clicks the button identified by ``locator``.</doc>
+<status status="NOT RUN" start="2026-12-09T14:54:43.118692" elapsed="0.000100"/>
+</kw>
+<kw name="Close Browser" owner="SeleniumLibrary">
+<doc>Closes the current browser.</doc>
+<status status="NOT RUN" start="2026-12-09T14:54:43.119005" elapsed="0.000101"/>
+</kw>
+<status status="FAIL" start="2026-12-09T14:54:25.838230" elapsed="17.281241">Element with locator 'xpath=//span[normalize-space()='My Account']' not found.</status>
+</test>
+<status status="FAIL" start="2026-12-09T14:54:25.599728" elapsed="17.526667"/>
+</suite>
+<status status="FAIL" start="2026-12-09T14:54:25.591577" elapsed="17.550805"/>
+</suite>
+<status status="FAIL" start="2026-12-09T14:54:25.557143" elapsed="17.595297"/>
+</suite>
+<status status="FAIL" start="2026-12-09T14:54:25.506764" elapsed="17.656510"/>
+</suite>
+<status status="FAIL" start="2026-12-09T14:54:25.430160" elapsed="17.756552"/>
+</suite>
+<statistics>
+<total>
+<stat pass="0" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+</tag>
+<suite>
+<stat name="Exploring-Python" id="s1" pass="0" fail="1" skip="0">Exploring-Python</stat>
+<stat name="Automation Sessions" id="s1-s1" pass="0" fail="1" skip="0">Exploring-Python.Automation Sessions</stat>
+<stat name="Robot Framework" id="s1-s1-s1" pass="0" fail="1" skip="0">Exploring-Python.Automation Sessions.Robot Framework</stat>
+<stat name="TestCases" id="s1-s1-s1-s1" pass="0" fail="1" skip="0">Exploring-Python.Automation Sessions.Robot Framework.TestCases</stat>
+<stat name="TC1" id="s1-s1-s1-s1-s1" pass="0" fail="1" skip="0">Exploring-Python.Automation Sessions.Robot Framework.TestCases.TC1</stat>
+</suite>
+</statistics>
+<errors>
+</errors>
+</robot>
