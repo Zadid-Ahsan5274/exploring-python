@@ -1,17 +1,26 @@
 *** Settings ***
 Library           SeleniumLibrary
 
+*** Keywords ***
+loginToApplication
+      Mouse Over    xpath=//a[normalize-space()='My account']
+      Click Element    xpath=//a[normalize-space()='Login']
+      Input Text    id=input-email   ${email}
+      Input Text    id=input-password    ${password}
+      Click Button    xpath=//button[@type='submit']
+      Sleep    3s
+
 *** Variables ***
+${browser}    chrome
+${url}    https://ecommerce-playground.lambdatest.io/
+${email}    zadid.ahsan1@mailinator.com
+${password}    123456
+
 
 *** Test Cases ***
 LoginTest
-    Open Browser    https://ecommerce-playground.lambdatest.io/    chrome
-    Wait Until Element Contains    xpath=//span[normalize-space()='My Account']    My Account    10s
-    Click Link    My Account    xpath=//span[normalize-space()='My Account']
-    click Link    Login
-    Input Text    id=input-email    zadid.ahsan1@mailinator.com
-    Input Text    id=input-password    123456
-    Click Button   xpath=//button[normalize-space()='Login']
+    [Timeout]    50s
+    Open Browser    ${url}    ${browser}
+    Maximize Browser Window
+    loginToApplication
     Close Browser
-
-*** Keywords ***
