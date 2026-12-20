@@ -59,3 +59,9 @@ Thumbs.db
 *.html
 *.xml
 *.png
+*.json
+
+test-results/
+allure-results/
+reports/
+reporting-labs/
