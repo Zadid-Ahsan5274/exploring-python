@@ -1,4 +1,8 @@
 from playwright.sync_api import Playwright, expect, Page
+import time, datetime
+
+# timestamp = str(int(time.time()))
+timestamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
 
 def test_record_video(playwright:Playwright):
     browser = playwright.chromium.launch()
@@ -7,6 +11,7 @@ def test_record_video(playwright:Playwright):
         record_video_size={"width": 1024, "height": 768}
     )
     page = browser_context.new_page()
+
     page.goto("https://www.demoblaze.com/")
     page.click("#login2")
     page.fill("#loginusername","pavanol")
@@ -20,9 +25,15 @@ def test_screenshots_demo(page:Page):
     page.goto("https://demowebshop.tricentis.com/")
 
     # Page screenshot(partially/visible)
-    page.screenshot(path="screenshots/homepage.png")
+    # page.screenshot(path=f"screenshots/homepage_{timestamp}.png")
 
     # Full page screenshot
+    # page.screenshot(path=f"screenshots/homepage_{timestamp}.png",full_page=True)
 
     # Element/Specific section of the page
+    logo = page.locator("//img[@alt='Tricentis Demo Web Shop']")
+    logo.screenshot(path=f"screenshots/logo_{timestamp}.png")
 
+    # Specific section
+    featured_products = page.locator(".product-grid.home-page-product-grid")
+    featured_products.screenshot(path=f"screenshots/featured_products_{timestamp}.png")
