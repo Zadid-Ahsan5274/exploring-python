@@ -12,7 +12,7 @@ def pytest_runtest_makereport(item,call):
     if report.when == "call":
         xfail = hasattr(report,"wasxfail")
         if report.failed or xfail and "page" in item.funcargs:
-            page = item.funcargs["page"]
+            page = item.funcargs.get("page")
             screenshot_dir = Path("screenshots")
             screenshot_dir.mkdir(exist_ok=True)
             screen_file = str(screenshot_dir/f"{slugify(item.nodeid)}.png")
