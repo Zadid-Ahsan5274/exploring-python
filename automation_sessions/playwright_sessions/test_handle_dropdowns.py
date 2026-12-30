@@ -51,5 +51,29 @@ def test_comparison_of_methods(page:Page):
     page.goto("https://demowebshop.tricentis.com/")
     products = page.locator(".product-title") # 6 products
     # inner_text() vs text_content()
-    print("Using inner text: ",products.nth(1).inner_text())
-    print("Using text content: ", products.nth(1).text_content())
+    print("Using inner text: ",products.nth(1).inner_text()) # return actual text
+    print("Using text content: ", products.nth(1).text_content()) # return content with special chars and specs
+    count = products.count()
+    for i in range(count):
+        print("Using inner_text() =====>",products.nth(i).inner_text())
+        # print("Using text_content() =====>", products.nth(i).text_content())
+        product_name = products.nth(i).text_content()
+        print("Product name: ",product_name)
+
+    # all_inner_texts() vs all_text_contents()
+    product_names = products.all_text_contents()
+    # product_names1 = products.all_inner_texts()
+    print(product_names)
+    # print(product_names1)
+    product_names_trimmed = [text.strip() for text in product_names]
+    print(product_names_trimmed)
+
+    # all()
+    product_locators = products.all()
+    print(product_locators[0].inner_text())
+
+    for product_locator in product_locators:
+        print(product_locator.inner_text())
+
+    for i in range(len(product_locators)):
+        print(product_locators[i].inner_text())
